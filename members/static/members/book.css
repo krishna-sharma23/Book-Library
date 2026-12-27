@@ -1,0 +1,90 @@
+/* Book detail page */
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.book-detail {
+    width: 100%;
+    max-width: 560px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.1rem;
+}
+
+.book-detail > p {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+}
+
+.book-detail > h1 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    line-height: 1.25;
+    color: var(--primary);
+}
+
+.book-detail > img {
+    width: 240px;
+    max-width: 100%;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    background-color: var(--surface-muted);
+}
+
+.book-detail > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 180px;
+    padding: 0.65rem 1.25rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    color: var(--primary);
+}
+
+.book-detail > a:hover {
+    background-color: var(--primary-soft);
+    border-color: var(--primary);
+    text-decoration: none;
+}
+
+.book-detail > a[href*="download"] {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+}
+
+.book-detail > a[href*="download"]:hover {
+    background-color: var(--primary-hover);
+    color: #ffffff;
+}
+
+@media (max-width: 480px) {
+    .book-detail {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .book-detail > h1 {
+        font-size: 1.45rem;
+    }
+}
