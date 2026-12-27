@@ -1,0 +1,20 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %} book {% endblock %}</title>
+</head>
+<body>
+    <p>Here we will display book information</p>
+    <h1>{{ book.title }}</h1>
+    {% if book.cover_url %}
+    <img src="{{ book.cover_url }}" alt="Cover of {{ book.title }}" width="250">
+    {% endif %}
+    {% if book.pdf_file %}
+    <a href="{% url 'members:download_book' book.id %}">link to the book</a>
+    {% endif %}
+    <a href="{% url 'members:index' %}">Back to Home</a>
+</body>
+</html>

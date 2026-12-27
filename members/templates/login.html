@@ -1,0 +1,52 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'members/login.css' %}">
+    <title>{% block title %} Login Page {% endblock %}</title>
+</head>
+
+<body>
+    <!-- This is the Login page so here will be just a simple form for login
+        other than that its a library management system so we can make the 
+        UI/UX matching something to the books -->
+    <h1>This is the login page</h1>
+    <div class="login-container">
+        <h1 class="heading">Login</h1>
+        {% if messages %}
+            {% for message in messages %}
+                <p class="message {{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+        <form id="loginForm">
+            {% csrf_token %}
+            <label class="details" for="username">Username or Email:</label>
+            <input type="text" id="username" name="username" required>
+
+            <p class="warning" id="warning1">*Incorrect Username or Email</p>
+
+            <label class="details" for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+
+            <p class="warning" id="warning2">*Incorrect Password</p>
+
+            <button class="button-55" type="button" id="show">Show Password</button>
+
+            <br>
+            <br>
+
+            <button class="button-55" type="button" id="submit">Login</button>
+        </form>
+
+        <p class="para">Don’t have an account? <a href="{% url 'accounts:register' %}">Register here</a></p>
+    </div>
+
+    <script src="{% static 'members/login.js' %}"></script>
+
+</body>
+
+</html>

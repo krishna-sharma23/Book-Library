@@ -1,0 +1,53 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'members/register.css' %}">
+    <title>{% block title %} Registeration Page {% endblock %} </title>
+</head>
+
+<body>
+    <h1>This is the registeration page</h1>
+    <br>
+    <br>
+    <div class="register-container">
+        <h1 class="heading">Create Account</h1>
+
+        {% block content %}
+        <form id="registerForm" method="POST" novalidate>
+            {% csrf_token %}
+            <h2>Sign Up</h2>
+
+            {% for field in form %}
+            <p>
+                {% if field.errors %}
+                <ul class='errorlist'>
+                    {% for error in field.errors%}
+                    <li>{{error}}</li>
+                    {%endfor%}
+                </ul>
+                {% endif %}
+                {{field.label_tag}} {{field}}
+            </p>
+            {% endfor %}
+
+            <button type="button" id="show" class="button-55">Show Password</button>
+            <br>
+            <br>
+
+            <button type="submit" id="submit" class="button-55">Register</button>
+        </form>
+        {% endblock content %}
+
+        <p class="para">Already have an account? <a href="{% url 'accounts:login' %}">Login here</a></p>
+    </div>
+    <br>
+    <br>
+    <script src="{% static 'members/register.js' %}" defer></script>
+</body>
+
+</html>

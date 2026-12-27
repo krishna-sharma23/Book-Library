@@ -1,0 +1,67 @@
+Library System: Updated Project Plan
+A phased plan for a Django library management system (Django, HTML, CSS, JS, MySQL) that grows into a discovery layer aggregating free book resources from the web.
+Phase 1: Core Library (finish this first)
+Step 1: Authentication
+Register, login and logout are done. Add or verify the following:
+• Case-insensitive unique email check, since Django does not enforce it
+• validate_password on registration
+• CSRF token sent in the fetch header
+• Role split via is_staff (librarian vs member), enforced in views and not just hidden in templates
+
+
+Step 2: Models (models.py)
+• Author: name
+• Book (what the book is): title, authors (ManyToMany), isbn (unique, nullable), genre, description, cover_url
+• Holding (what your library owns): one-to-one with Book, total_copies, available_copies
+• BorrowRecord: user, book, issue_date, due_date, return_date (nullable), fine_amount
+    ◦ Only two real states: issued (return_date is null) and returned
+    ◦ Overdue is derived from due_date, never stored
+    ◦ Conditional UniqueConstraint so a user cannot hold the same book twice at once
+• Wishlist: user, book, unique together
+Run migrations, then register everything in admin.py.
+
+Step 3: Catalog (first.html)
+• Q-based search across title, author and genre
+• Paginator at 10 books per page
+• Pagination links must preserve the search query
+• Book cards show the cover, with a placeholder fallback
+Step 4: Borrow and Return Logic
+• Borrow: user is authenticated, copies are available, and the user is under the borrow limit (count of the user's records with null return_date)
+• Wrap it in transaction.atomic() with select_for_update() or F() expressions to prevent the last-copy race condition
+• Return: set return_date, increment the copy count, and compute the fine from days late
+• Test the edge cases: last copy, borrow limit, double borrow, returning twice
+Step 5: Member Dashboard
+• Active loans with due dates and overdue flags
+• Loan history
+• Wishlist
+Phase 2: Discovery Layer (the aggregator)
+Step 6: One source end to end
+• A search(query) interface and an OpenLibraryAdapter that returns a normalized internal format
+• Search results page, then book detail page (summary, cover, links)
+• A book can exist without a Holding, which makes it "discover only"
+Step 7: Second source and deduplication
+• GutenbergAdapter for free ebooks, plus a ResourceLink model (book, source, URL, type, is_free, last_checked)
+• Deduplicate by ISBN, falling back to a normalized title plus first author
+• Parallel fetching with ThreadPoolExecutor
+Step 8: Caching
+• Store fetched books in MySQL with a last_fetched timestamp and re-fetch only when stale
+Step 9: Multi-dimensional reviews
+• Review model with per-dimension scores: clarity, depth, beginner-friendliness, practical value
+• Show the external rating next to your community rating
+Step 10: More sources
+• GitHub repos, Internet Archive, DOAB
+• A periodic link-rot checker
+Phase 3: Polish
+Step 11: Staff tools
+• Use Django admin for book and holding management first
+• Add a custom librarian page for returns and overdue lists only if you still need it
+Step 12: Hardening
+• API keys in environment variables
+• Rate limiting and error handling for failed sources, so one dead API does not break the search page
+• Tests for borrow, return and fine logic
+Rules to follow
+• Do not start Phase 2 until borrow and return are tested and solid.
+• Each phase should leave you with something demonstrable. After Phase 1 you have a complete library system, and after Step 7 you have the distinctive feature.
+• Anything not on this list goes into a "later" list, not into the current step.
+Key decision to settle first
+The Book/Holding split in Step 2 matters most, since everything else depends on it. Sketch the models yourself, then review them before writing views.

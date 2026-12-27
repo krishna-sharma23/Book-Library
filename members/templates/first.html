@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>{% block title %}Library Management System{% endblock %}</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel='stylesheet' href="{% static 'members/style.css' %}">
+    
+</head>
+<body>
+    <header>
+        <!-- TODO: In this header Section we will have login button, register button -->
+        <h1>Library management System</h1>
+        <div class='auth_links'>
+            {%if request.user.is_authenticated %}
+                <span class='Welcome'> Hello, {{request.user.username}}!</span> 
+                <a href="{% url 'accounts:logout' %}" class="logout"> Logout </a>
+            {% else %}
+                <a href="{% url 'accounts:login' %}" class="login">Login</a>
+                <a href="{% url 'accounts:register' %}" class="register">Register</a>
+            {% endif %}
+        </div>
+
+        <!-- TODO: the nav bar will have reference to different pages -->
+        <nav>
+            <h1>This will be nav bar</h1>
+            <form method="get" action="">
+                <input type="text" id="search-field" name="q" placeholder="Search......" autocomplete="off">
+                <button type="submit" id="search-button">Search</button>
+            </form>
+        </nav>
+    </header>
+    
+    <main>
+        <div id="result">
+        </div>
+        <div id="book-grid" class="grid">
+            <h1>Books</h1>
+            {% for book in page_obj %}
+            <div>
+                {% if book.cover_url %}
+                <a href="{% url 'members:load_book' book.id %}"><img src="{{book.cover_url}}" alt="Cover of {{book.title}}" width="150" loading="lazy"></a>
+                {% else %}
+                <span>no cover</span>
+                {% endif %}
+                <a href="{% url 'members:load_book' book.id %}">{{book.title}}</a>
+            </div>
+            <hr>
+            {% empty %}
+            <p>no book yet</p>
+            {% endfor %}
+
+            {% if page_obj.has_previous %}
+            <a href="?page={{page_obj.previous_page_number}}">previous</a>
+            {% endif %}
+
+            <span>Page {{page_obj.number}} of {{page_obj.paginator.num_pages}}</span>
+
+            {% if page_obj.has_next %}
+            <a href="?page={{page_obj.next_page_number}}">next</a>
+            {% endif %}
+        </div>
+        <!-- TODO: Here we will display the Books we have in our online library 10/page -->
+    </main>
+
+    <footer>
+        <p>this is the footer</p>
+        <!-- TODO: Here we will have a references to the creator -->
+    </footer>
+    <script src="{% static 'members/index.js' %}"></script>
+</body>
+</html>

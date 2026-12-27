@@ -1,0 +1,76 @@
+Step 1: Complete Authentication & Registration (Backend + JS)
+You already started the fetch request for /register_user/. Complete this flow before moving forward:
+
+Backend Registration: In 
+
+views.py
+, update registerUser:
+Parse JSON request: data = json.loads(request.body)
+Check if username or email already exists in django.contrib.auth.models.User.
+Create user using User.objects.create_user(username=..., email=..., password=...).
+Return appropriate JsonResponse (status 201 on success, 400 on error).
+Login Logic:
+Create a login_user view using Django's authenticate(request, username=..., password=...) and login(request, user).
+Write the submit handler in 
+
+login.js
+ to POST to this endpoint and redirect on success.
+Logout & Session Protection:
+Create a logout view using django.contrib.auth.logout.
+Step 2: Define Library Models in 
+
+models.py
+A Library Management System needs data models. In 
+
+models.py
+, define:
+
+Book Model:
+title (CharField)
+author (CharField or Foreign Key)
+isbn (CharField, unique)
+category / genre (CharField)
+total_copies (PositiveIntegerField)
+available_copies (PositiveIntegerField)
+description (TextField)
+
+
+BorrowRecord (or Issue) Model:
+user (ForeignKey to User)
+book (ForeignKey to Book)
+issue_date (DateField / DateTimeField)
+due_date (DateField)
+return_date (DateField, nullable)
+status (CharField with choices: ISSUED, RETURNED, OVERDUE)
+fine_amount (DecimalField, default 0.0)
+Run python manage.py makemigrations & python manage.py migrate, then register them in 
+
+admin.py
+ to manage books from the Django admin panel (/admin).
+
+Step 3: Book Catalog & Pagination on 
+
+first.html
+In index view in 
+
+views.py
+, query books:
+Use Django's built-in Paginator (from django.core.paginator import Paginator) to pass 10 books per page to first.html.
+Display book cards, search bar (filter by title/author/genre), and pagination controls in 
+
+first.html
+.
+Step 4: Borrowing & Returning Business Logic
+Borrow Action (POST API or Form):
+When a user clicks "Borrow Book":
+Verify user is authenticated.
+Check if available_copies > 0.
+Check if the user hasn't exceeded the max borrow limit (e.g., 3 books).
+Decrement available_copies by 1.
+Create a BorrowRecord with due_date (e.g., now + 14 days).
+Return Action:
+Increment available_copies by 1.
+Update BorrowRecord with return_date and calculate overdue fines if returned past due_date.
+Step 5: Dashboards
+Member Dashboard: Let users view their active loans, due dates, overdue notices, and loan history.
+Librarian / Staff View: View all active issues, process returns, and add/edit books.
